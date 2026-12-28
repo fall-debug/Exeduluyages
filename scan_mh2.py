@@ -43,7 +43,7 @@ def main():
         return
 
     image_base, sections = get_pe_sections(data)
-    print(f"=== FALL-DEBUG MH2 AUTO-AOB EXTRACTOR ===")
+    print("=== FALL-DEBUG MH2 AUTO-AOB EXTRACTOR ===")
     print(f"File Size : {len(data)} bytes | ImageBase : 0x{image_base:08X}")
     for name, vaddr, vsize, raddr, rsize in sections:
         print(f"Section {name:8s} -> VA: 0x{image_base+vaddr:08X} | Raw: 0x{raddr:08X} | Size: 0x{rsize:08X}")
@@ -56,7 +56,6 @@ def main():
     _, vaddr, vsize, raddr, rsize = text_sec
     code = data[raddr:raddr+rsize]
 
-    # 1. Cari String Referensi Penting di .rdata/.data untuk melacak fungsi cheat & game
     keywords = [b"GOD_MODE", b"INFINITE_AMMO", b"STAMINA", b"HEALTH", b"PLAYER", b"SILENT", b"DAMAGE", b"CLIP"]
     print("\n--- [1] STRING REFERENCES & XREFS ---")
     for kw in keywords:
@@ -79,7 +78,6 @@ def main():
                     hits += 1
             pos = idx + 1
 
-    # 2. Pola Instruksi x86 Khas Manhunt 2 (Float Sub/Store & Dec)
     print("\n--- [2] CANDIDATE INSTRUCTION AOBS (.text) ---")
     patterns = [
         ("GodMode / Health FSUB-FSTP", rb"\xD8\x66.\xD9\x5E.", {2, 5}),
@@ -101,4 +99,4 @@ def main():
             print(f"    VA 0x{va:08X} -> AoB: {format_aob(chunk, wildcards)}")
 
 if __name__ == "__main__":
-    main()\n
+    main()
