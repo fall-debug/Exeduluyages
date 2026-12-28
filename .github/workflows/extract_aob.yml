@@ -1,0 +1,28 @@
+name: Extract MH2 AoB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run AoB Extractor
+        run: |
+          python scan_mh2.py | tee aob_results.txt
+
+      - name: Upload AoB Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: MH2_AoB_Results
+          path: aob_results.txt\n
